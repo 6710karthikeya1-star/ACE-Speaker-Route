@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACE Speaker Pickup Route</title>
+<style>
+:root{--navy:#17365d;--blue:#245b91;--ink:#18212b;--muted:#667383;--line:#e3e8ef;--bg:#f4f6f9;--green:#218653}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:17px 22px;background:#fff;border-bottom:1px solid var(--line)}
+h1{font-size:21px;margin:0 0 5px;color:var(--navy)}header p{margin:0;color:var(--muted);font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 355px;min-height:calc(100vh - 70px)}
+.map-wrap{min-height:650px;background:#e8edf2;position:relative}
+iframe{width:100%;height:100%;min-height:650px;border:0;display:block}
+aside{background:#fff;border-left:1px solid var(--line);padding:17px;overflow:auto}
+h2{font-size:15px;margin:0 0 10px}
+.stop{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.num{height:27px;width:27px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:white;font-weight:bold;font-size:13px}
+.dest .num{background:var(--green)}.name{font-size:13.5px;font-weight:700;line-height:1.35}.place{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
+button,a.btn{border:0;border-radius:7px;background:var(--navy);color:white;padding:10px 12px;font-size:12px;text-decoration:none;cursor:pointer}
+.secondary{background:#edf2f7!important;color:var(--navy)!important}
+.note{font-size:11px;line-height:1.5;color:var(--muted);margin-top:12px}
+.map-note{position:absolute;left:12px;bottom:12px;background:#fff;padding:9px 11px;border-radius:7px;box-shadow:0 1px 5px #0002;font-size:11px;color:#394553;max-width:320px}
+@media(max-width:850px){main{display:flex;flex-direction:column}.map-wrap{min-height:55vh}iframe{min-height:55vh}aside{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+<h1>Speaker Pickup Route</h1>
+<p>Transport details for ACE Engineering College, Ankushapur, Ghatkesar</p>
+</header>
+<main>
+<section class="map-wrap">
+<iframe id="map" title="Driving route map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+<div class="map-note">If the embedded map does not load in your browser, use “Open full route in Google Maps”.</div>
+</section>
+<aside>
+<h2>Pickup sequence</h2>
+<div id="stops"></div>
+<div class="actions">
+<a class="btn" id="openMap" target="_blank" rel="noopener">Open full route in Google Maps</a>
+<button class="secondary" id="share">Share this page</button>
+<button class="secondary" id="copy">Copy pickup details</button>
+</div>
+<div class="note">Pickup points are the agreed public meeting locations. Please confirm the exact station entrance/side with each speaker before departure. Google Maps may adjust the road route based on current conditions.</div>
+</aside>
+</main>
+<script>
+const stops=[
+{n:1,names:"Keerthana Mam + Vijay Sir",place:"Kendriya Vihar Phase 2, Gachibowli, Hyderabad"},
+{n:2,names:"Sai Manohar Sir + Rakesh Maragani Sir",place:"Raidurg Metro Station, Hyderabad"},
+{n:3,names:"Naveen G Sir",place:"HITEC City Metro Station, Hyderabad"},
+{n:4,names:"Gali Venkatesh Sir",place:"Durgam Cheruvu Metro Station, Hyderabad"},
+{n:5,names:"V Sai Prem Tammana Sir + Saahilzameer Shaik Sir",place:"Parade Ground Metro Station, Secunderabad"},
+{n:6,names:"ACE Engineering College",place:"ACE Engineering College, Ankushapur, Ghatkesar, Telangana",dest:true}
+];
+const origin=stops[0].place,destination=stops[5].place,waypoints=stops.slice(1,5).map(s=>s.place);
+const routeUrl="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(origin)+"&destination="+encodeURIComponent(destination)+"&waypoints="+waypoints.map(encodeURIComponent).join("%7C")+"&travelmode=driving";
+document.getElementById("map").src="https://www.google.com/maps?output=embed&saddr="+encodeURIComponent(origin)+"&daddr="+encodeURIComponent(waypoints.join(" to: ")+" to: "+destination)+"&dirflg=d";
+document.getElementById("openMap").href=routeUrl;
+const list=document.getElementById("stops");
+stops.forEach(s=>{
+ const row=document.createElement("div");row.className="stop"+(s.dest?" dest":"");
+ const num=document.createElement("div");num.className="num";num.textContent=s.n;
+ const info=document.createElement("div");
+ const name=document.createElement("div");name.className="name";name.textContent=s.names;
+ const place=document.createElement("div");place.className="place";place.textContent=s.dest?"Final destination":s.place;
+ info.append(name,place);row.append(num,info);list.append(row);
+});
+const details=stops.map(s=>`${s.n}. ${s.names} — ${s.dest?"Destination":s.place}`).join("\n");
+document.getElementById("copy").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(details);alert("Pickup details copied.");}
+ catch(e){prompt("Copy the pickup details:",details);}
+});
+document.getElementById("share").addEventListener("click",async()=>{
+ if(navigator.share){try{await navigator.share({title:"ACE Speaker Pickup Route",text:"Speaker pickup route and sequence",url:location.href});}catch(e){}}
+ else {try{await navigator.clipboard.writeText(location.href);alert("Page link copied. Share it with your team.");}catch(e){prompt("Copy this page link:",location.href);}}
+});
+</script>
+</body>
+</html>
