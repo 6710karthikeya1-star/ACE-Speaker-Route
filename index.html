@@ -36,26 +36,27 @@ button,a.btn{border:0;border-radius:7px;background:var(--navy);color:white;paddi
 <div class="map-note">If the embedded map does not load in your browser, use “Open full route in Google Maps”.</div>
 </section>
 <aside>
-<h2>Pickup sequence</h2>
+<h2>Pickup sequence · Approximate arrival times</h2>
 <div id="stops"></div>
 <div class="actions">
 <a class="btn" id="openMap" target="_blank" rel="noopener">Open full route in Google Maps</a>
 <button class="secondary" id="share">Share this page</button>
 <button class="secondary" id="copy">Copy pickup details</button>
 </div>
-<div class="note">Pickup points are the agreed public meeting locations. Please confirm the exact station entrance/side with each speaker before departure. Google Maps may adjust the road route based on current conditions.</div>
+<div class="note">Arrival times are planning estimates and may change with traffic and pickup delays. Pickup points are the agreed public meeting locations. Please confirm the exact station entrance/side with each speaker before departure. Google Maps may adjust the road route based on current conditions.</div>
 </aside>
 </main>
 <script>
 const stops=[
-{n:1,names:"Keerthana Mam + Vijay Sir",place:"Kendriya Vihar Phase 2, Gachibowli, Hyderabad"},
-{n:2,names:"Sai Manohar Sir + Rakesh Maragani Sir",place:"Raidurg Metro Station, Hyderabad"},
-{n:3,names:"Naveen G Sir",place:"HITEC City Metro Station, Hyderabad"},
-{n:4,names:"Gali Venkatesh Sir",place:"Durgam Cheruvu Metro Station, Hyderabad"},
-{n:5,names:"V Sai Prem Tammana Sir + Saahilzameer Shaik Sir",place:"Parade Ground Metro Station, Secunderabad"},
-{n:6,names:"ACE Engineering College",place:"ACE Engineering College, Ankushapur, Ghatkesar, Telangana",dest:true}
+{n:1,time:"7:30 AM",names:"Keerthana Mam + Vijay Sir",place:"Kendriya Vihar Phase 2, Gachibowli, Hyderabad"},
+{n:2,time:"7:50 AM",names:"Sai Manohar Sir",place:"Raidurgam Police Station, Hyderabad"},
+{n:3,time:"8:00 AM",names:"Rakesh Maragani Sir",place:"Raidurg Metro Station, Hyderabad"},
+{n:4,time:"8:15 AM",names:"Naveen G Sir",place:"HITEC City Metro Station, Hyderabad"},
+{n:5,time:"8:25 AM",names:"Gali Venkatesh Sir",place:"Durgam Cheruvu Metro Station, Hyderabad"},
+{n:6,time:"9:00 AM",names:"V Sai Prem Tammana Sir + Saahilzameer Shaik Sir + Ashritha (Team Member)",place:"Parade Ground Metro Station, Secunderabad"},
+{n:7,time:"10:00 AM",names:"ACE Engineering College",place:"ACE Engineering College, Ankushapur, Ghatkesar, Telangana",dest:true}
 ];
-const origin=stops[0].place,destination=stops[5].place,waypoints=stops.slice(1,5).map(s=>s.place);
+const origin=stops[0].place,destination=stops[6].place,waypoints=stops.slice(1,6).map(s=>s.place);
 const routeUrl="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(origin)+"&destination="+encodeURIComponent(destination)+"&waypoints="+waypoints.map(encodeURIComponent).join("%7C")+"&travelmode=driving";
 document.getElementById("map").src="https://www.google.com/maps?output=embed&saddr="+encodeURIComponent(origin)+"&daddr="+encodeURIComponent(waypoints.join(" to: ")+" to: "+destination)+"&dirflg=d";
 document.getElementById("openMap").href=routeUrl;
@@ -64,11 +65,11 @@ stops.forEach(s=>{
  const row=document.createElement("div");row.className="stop"+(s.dest?" dest":"");
  const num=document.createElement("div");num.className="num";num.textContent=s.n;
  const info=document.createElement("div");
- const name=document.createElement("div");name.className="name";name.textContent=s.names;
+ const name=document.createElement("div");name.className="name";name.textContent=s.time+" — "+s.names;
  const place=document.createElement("div");place.className="place";place.textContent=s.dest?"Final destination":s.place;
  info.append(name,place);row.append(num,info);list.append(row);
 });
-const details=stops.map(s=>`${s.n}. ${s.names} — ${s.dest?"Destination":s.place}`).join("\n");
+const details=stops.map(s=>`${s.n}. ${s.time} — ${s.names} — ${s.dest?"Final destination":s.place}`).join("\n");
 document.getElementById("copy").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(details);alert("Pickup details copied.");}
  catch(e){prompt("Copy the pickup details:",details);}
