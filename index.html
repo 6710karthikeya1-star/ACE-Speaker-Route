@@ -43,18 +43,18 @@ button,a.btn{border:0;border-radius:7px;background:var(--navy);color:white;paddi
 <button class="secondary" id="share">Share this page</button>
 <button class="secondary" id="copy">Copy pickup details</button>
 </div>
-<div class="note">Arrival times are planning estimates and may change with traffic and pickup delays. Pickup points are the agreed public meeting locations. Please confirm the exact station entrance/side with each speaker before departure. Google Maps may adjust the road route based on current conditions.</div>
+<div class="note">Arrival times follow the supplied transport schedule and may change with traffic and pickup delays. Pickup points are the agreed public meeting locations. Please confirm the exact station entrance/side with each speaker before departure. Google Maps may adjust the road route based on current conditions.</div>
 </aside>
 </main>
 <script>
 const stops=[
-{n:1,time:"7:30 AM",names:"Keerthana Mam + Vijay Sir",place:"Kendriya Vihar Phase 2, Gachibowli, Hyderabad"},
-{n:2,time:"7:50 AM",names:"Sai Manohar Sir",place:"Raidurgam Police Station, Hyderabad"},
-{n:3,time:"8:00 AM",names:"Rakesh Maragani Sir",place:"Raidurg Metro Station, Hyderabad"},
-{n:4,time:"8:15 AM",names:"Naveen G Sir",place:"HITEC City Metro Station, Hyderabad"},
-{n:5,time:"8:25 AM",names:"Gali Venkatesh Sir",place:"Durgam Cheruvu Metro Station, Hyderabad"},
-{n:6,time:"9:00 AM",names:"V Sai Prem Tammana Sir + Saahilzameer Shaik Sir + Ashritha (Team Member)",place:"Parade Ground Metro Station, Secunderabad"},
-{n:7,time:"10:00 AM",names:"ACE Engineering College",place:"ACE Engineering College, Ankushapur, Ghatkesar, Telangana",dest:true}
+{n:1,time:"7:00 AM",names:"Keerthana Mam + Vijay Sir",place:"Kendriya Vihar Phase 2, Gachibowli, Hyderabad"},
+{n:2,time:"7:20 AM",names:"Sai Manohar Sir",place:"Raidurgam Police Station, Hyderabad"},
+{n:3,time:"7:30 AM",names:"Rakesh Maragani Sir",place:"Raidurg Metro Station, Hyderabad"},
+{n:4,time:"7:45 AM",names:"Naveen G Sir",place:"HITEC City Metro Station, Hyderabad"},
+{n:5,time:"7:55 AM",names:"Gali Venkatesh Sir",place:"Durgam Cheruvu Metro Station, Hyderabad"},
+{n:6,time:"8:30 AM",names:"V Sai Prem Tammana Sir + Varshith Chowdary",place:"Parade Ground Metro Station, Secunderabad"},
+{n:7,time:"9:30 AM",names:"ACE Engineering College",place:"ACE Engineering College, Ankushapur, Ghatkesar, Telangana",dest:true}
 ];
 const origin=stops[0].place,destination=stops[6].place,waypoints=stops.slice(1,6).map(s=>s.place);
 const routeUrl="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(origin)+"&destination="+encodeURIComponent(destination)+"&waypoints="+waypoints.map(encodeURIComponent).join("%7C")+"&travelmode=driving";
